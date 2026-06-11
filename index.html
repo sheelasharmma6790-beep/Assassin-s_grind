@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSASSIN 🤯 | Ultra Grind Network</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(circle at center, #16032c 0%, #030109 100%);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+        .tech-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        /* Premium Cyberpunk Neo-Glow Elements */
+        .glass-mainframe {
+            background: rgba(15, 6, 32, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.8);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            background: rgba(168, 85, 247, 0.08);
+            border-color: rgba(244, 63, 94, 0.4);
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.2);
+        }
+        .neon-text { text-shadow: 0 0 15px rgba(244, 63, 94, 0.7); }
+        .neon-text-cyan { text-shadow: 0 0 15px rgba(6, 182, 212, 0.7); }
+
+        /* Hide Scrollbars smoothly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #f43f5e; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-gray-100 flex flex-col justify-between relative antialiased select-none">
+
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-10 left-10 w-96 h-96 bg-purple-600/10 rounded-full filter blur-[150px] animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-rose-600/10 rounded-full filter blur-[150px] animate-pulse"></div>
+    </div>
+
+    <div id="registerScreen" class="fixed inset-0 z-[100] bg-[#030109] flex items-center justify-center p-4">
+        <div class="w-full max-w-lg glass-mainframe p-8 rounded-3xl border-t-4 border-purple-500 shadow-2xl relative overflow-hidden animate__animated animate__zoomIn">
+            <div class="absolute -right-10 -top-10 text-[150px] text-purple-500/5 font-black pointer-events-none cyber-font"><i class="fa-solid fa-user-plus"></i></div>
+            
+            <div class="text-center mb-8">
+                <h1 class="cyber-font text-4xl font-black tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-pink-500 to-purple-400 animate__animated animate__pulse animate__infinite">ASSASSIN 🤯</h1>
+                <p class="text-[10px] text-purple-400 tracking-widest uppercase font-mono mt-2 font-bold">System Matrix Entry Protocol</p>
+            </div>
+
+            <form onsubmit="registerAgentAccount(event)" class="space-y-5 relative z-10">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 font-mono">Agent Name / Alias</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user-ninja absolute left-4 top-4 text-purple-400"></i>
+                        <input type="text" id="regName" required placeholder="Enter username..." class="w-full pl-12 pr-4 py-3.5 bg-black/60 border border-purple-500/20 rounded-xl text-white font-medium focus:outline-none focus:border-pink-500 transition-all font-mono">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 font-mono">Agent Age</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-card absolute left-4 top-4 text-purple-400"></i>
+                            <input type="number" id="regAge" required min="5" max="99" placeholder="Age" class="w-full pl-12 pr-4 py-3.5 bg-black/60 border border-purple-500/20 rounded-xl text-white focus:outline-none focus:border-pink-500 transition-all font-mono">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 font-mono">Class Division</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-graduation-cap absolute left-4 top-4 text-purple-400"></i>
+                            <input type="text" id="regClass" required placeholder="e.g. 10th Standard" class="w-full pl-12 pr-4 py-3.5 bg-black/60 border border-purple-500/20 rounded-xl text-white focus:outline-none focus:border-pink-500 transition-all font-mono">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-red-600 via-pink-600 to-purple-600 hover:from-red-500 hover:to-purple-500 text-white font-black uppercase tracking-widest text-xs rounded-xl shadow-lg shadow-pink-900/40 transform active:scale-95 transition-all duration-200 cursor-pointer">
+                        <i class="fa-solid fa-fingerprint mr-2"></i> Initialize Agent Grid
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <header id="appHeader" class="invisible sticky top-0 z-50 glass-mainframe border-b border-purple-500/10 px-6 py-4 flex justify-between items-center animate__animated">
+        <div class="flex items-center space-x-3">
+            <span class="text-red-500 text-xl animate-pulse"><i class="fa-solid fa-crosshairs"></i></span>
+            <span class="cyber-font text-xl font-black tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-white to-purple-400">ASSASSIN 🤯</span>
+        </div>
+        <div class="flex items-center space-x-2 bg-black/40 px-3 py-1.5 rounded-full border border-green-500/30">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+            <span id="headerLivePoints" class="font-mono text-xs text-green-400 font-bold tracking-widest">000 PTS</span>
+        </div>
+    </header>
+
+    <main id="appMainWorkspace" class="invisible container mx-auto px-4 py-4 z-10 flex-grow flex items-center justify-center animate__animated">
+
+        <section id="page-rank" class="w-full max-w-xl glass-mainframe p-6 rounded-3xl border-l-4 border-pink-500 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-12 -bottom-12 text-[180px] text-purple-500/5 font-black pointer-events-none"><i class="fa-solid fa-shield-halved"></i></div>
+            
+            <div class="text-center mb-6">
+                <div class="relative w-24 h-24 mx-auto mb-3">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-pink-500 to-purple-600 rounded-full animate-spin opacity-40 blur-sm"></div>
+                    <img id="dashboardAvatar" src="" class="absolute inset-1 w-22 h-22 bg-black rounded-full border-2 border-black p-1 object-cover">
+                </div>
+                <h2 id="dashboardName" class="cyber-font text-3xl font-black text-white tracking-wide">AGENT_NAME</h2>
+                <div id="dashboardMeta" class="text-[10px] font-mono text-pink-400 bg-pink-950/30 border border-pink-500/10 px-3 py-1 rounded-full tracking-widest uppercase mt-1 inline-block">CLASS // AGE</div>
+            </div>
+
+            <div class="my-6 bg-black/50 p-5 rounded-2xl border border-white/5 text-center relative">
+                <span class="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase block">Current Earned Clearance Tier</span>
+                <h1 id="dashboardRankDisplay" class="cyber-font text-2xl font-black text-yellow-400 uppercase mt-1.5 tracking-wider neon-text">
+                    5th Rank: Beginner 🛡️
+                </h1>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs font-mono font-bold">
+                    <span class="text-gray-400">RANK ADVANCEMENT GAP</span>
+                    <span id="progressBarLabel" class="text-pink-400">0 / 150 POINTS</span>
+                </div>
+                <div class="w-full bg-black/60 h-3 p-0.5 rounded-full border border-purple-500/20 overflow-hidden">
+                    <div id="dashboardProgressBar" class="bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 h-full rounded-full transition-all duration-700 shadow-[0_0_10px_rgba(244,63,94,0.5)]" style="width: 0%"></div>
+                </div>
+                <p class="text-[11px] text-gray-500 font-mono text-center pt-2">
+                    Note: Complete tasks to climb ranks. Reach 150 PTS for 1st Rank. Push beyond 200 PTS to unlock Rank 0 [KITUSISUNI] 💀.
+                </p>
+            </div>
+        </section>
+
+
+        <section id="page-tasks" class="hidden w-full max-w-3xl animate__animated animate__fadeIn">
+            <div class="text-center mb-6">
+                <h2 class="cyber-font text-3xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-purple-500">GRIND OPERATIONS MATRIX ⚔️</h2>
+                <p class="text-xs text-gray-400 uppercase font-mono tracking-wider mt-1">Execute chores to harvest points securely</p>
+            </div>
+
+            <div id="tasksGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-h-[58vh] overflow-y-auto pr-2 custom-scrollbar">
+                </div>
+        </section>
+
+
+        <section id="page-leaderboard" class="hidden w-full max-w-2xl animate__animated animate__fadeIn">
+            <div class="text-center mb-6">
+                <div class="inline-flex p-3 bg-yellow-500/10 rounded-full border border-yellow-500/20 text-yellow-400 text-2xl mb-1 animate-bounce">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h2 class="cyber-font text-3xl font-black text-yellow-400 tracking-wide">GLOBAL RANKINGS MAINBOARD</h2>
+                <p class="text-xs text-gray-400 uppercase font-mono tracking-wider">Top 5 undisputed absolute server champions</p>
+            </div>
+
+            <div class="glass-mainframe rounded-3xl overflow-hidden shadow-2xl border border-purple-500/10">
+                <div class="grid grid-cols-12 bg-purple-950/40 p-4 text-[10px] font-bold font-mono tracking-widest text-purple-400 uppercase border-b border-purple-500/20">
+                    <div class="col-span-2 text-center">RANK</div>
+                    <div class="col-span-7 px-2">OPERATIVE USER AGENT</div>
+                    <div class="col-span-3 text-right pr-4">DATA SCORE</div>
+                </div>
+
+                <div id="leaderboardDynamicContainer" class="divide-y divide-purple-950/40">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="appBottomNav" class="invisible glass-mainframe border-t border-purple-500/20 py-2.5 px-6 animate__animated">
+        <div class="max-w-md mx-auto flex justify-around items-center">
+            <button onclick="switchPage('rank')" class="nav-btn flex flex-col items-center space-y-1 text-pink-500 font-bold transition-all transform scale-105 cursor-pointer">
+                <i class="fa-solid fa-id-card-clip text-lg"></i>
+                <span class="text-[10px] uppercase font-mono tracking-widest">Rank Core</span>
+            </button>
+            <button onclick="switchPage('tasks')" class="nav-btn flex flex-col items-center space-y-1 text-gray-500 hover:text-gray-200 transition-all cursor-pointer">
+                <i class="fa-solid fa-circle-nodes text-lg"></i>
+                <span class="text-[10px] uppercase font-mono tracking-widest">Grind Ops</span>
+            </button>
+            <button onclick="switchPage('leaderboard')" class="nav-btn flex flex-col items-center space-y-1 text-gray-500 hover:text-gray-200 transition-all cursor-pointer">
+                <i class="fa-solid fa-trophy text-lg"></i>
+                <span class="text-[10px] uppercase font-mono tracking-widest">Leaderboard</span>
+            </button>
+        </div>
+    </footer>
+
+    <div id="levelModal" class="hidden fixed inset-0 z-[120] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 animate__animated animate__fadeIn">
+        <div class="glass-mainframe border-2 border-yellow-500 max-w-sm w-full p-8 rounded-3xl text-center shadow-2xl relative overflow-hidden animate__animated animate__zoomIn">
+            <span class="text-5xl block animate-bounce">🏆</span>
+            <h3 class="cyber-font text-2xl font-black text-yellow-400 tracking-wide uppercase mt-2">RANK BREAKTHROUGH</h3>
+            <p id="modalMessage" class="text-gray-300 my-5 text-xs tech-font leading-relaxed">System clearances upgraded successfully.</p>
+            <button onclick="closeModal()" class="w-full py-3 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 text-black font-black tracking-widest uppercase text-xs rounded-xl cursor-pointer shadow-lg transform active:scale-95 transition-all">ACKNOWLEDGE PROTOCOL</button>
+        </div>
+    </div>
+
+    <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="sfxLevel" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+
+    <script>
+        // Core Encapsulated Application State Matrix
+        let agentState = {
+            name: "",
+            age: "",
+            classGroup: "",
+            points: 0,
+            rank: "5th Rank: Beginner 🛡️"
+        };
+
+        // Static Master Global Leaders Config - STRICTLY ABOVE 1000 POINTS AS REQ.
+        const topServerLegends = [
+            { rankStr: "1st", name: "Ayush", points: 1540, emoji: "⚡" },
+            { rankStr: "2nd", name: "Shorya", points: 1390, emoji: "🔥" },
+            { rankStr: "3rd", name: "Bhanu", points: 1250, emoji: "🔮" },
+            { rankStr: "4th", name: "Honey Chu", points: 1120, emoji: "👑" },
+            { rankStr: "5th", name: "Pari", points: 1050, emoji: "✨" }
+        ];
+
+        // 25 Curated Highly Detailed Household Chores / Tasks List Array
+        const choreMissions = [
+            { id: 1, name: "Clean Battle Station 🧹", pts: 25, label: "Routine", desc: "Wipe and arrange keyboard, desk, and display monitors." },
+            { id: 2, name: "Sanitize Ration Plates 🧼", pts: 30, label: "Sanitation", desc: "Wash all dirty utensils and cups inside safehouse kitchen." },
+            { id: 3, name: "Sort Wardrobe Armory 👕", pts: 20, label: "Logistics", desc: "Fold scattered clothes and stack them inside closets." },
+            { id: 4, name: "Secure Supply Groceries 🛒", pts: 50, label: "External Ops", desc: "Go out into sector markets to fetch raw kitchen items." },
+            { id: 5, name: "Hydrate Bio-Green Nodes 🌱", pts: 15, label: "Maintenance", desc: "Water all base plants and outdoor balcony gardens." },
+            { id: 6, name: "Purge Safehouse Trash 🗑️", pts: 35, label: "Sanitation", desc: "Throw out compound garbage bins into disposal trucks." },
+            { id: 7, name: "Prepare Team Stamina Fuel ☕", pts: 20, label: "Stamina", desc: "Brew tea or coffee for family team members." },
+            { id: 8, name: "Disinfect Floor Perimeters 🪣", pts: 45, label: "Routine", desc: "Sweep and mop living room/bedroom surface tracks." },
+            { id: 9, name: "Organize Electronic Cable Matrix 🔌", pts: 25, label: "Tech Support", desc: "Untangle and arrange messy charging wires." },
+            { id: 10, name: "Wipe Command Center Mirrors 🪟", pts: 15, label: "Maintenance", desc: "Clean fingerprints off mirrors or glass windows." },
+            { id: 11, name: "Refill Liquid Reservoirs 💧", pts: 20, label: "Logistics", desc: "Fill empty drinking bottles and place them in cooling grids." },
+            { id: 12, name: "Execute Laundry Cycles 🧺", pts: 40, label: "Routine", desc: "Load washing machine or hang clothes on processing lines." },
+            { id: 13, name: "Dust Outpost Book Shelves 🪶", pts: 20, label: "Maintenance", desc: "Remove dust sheets forming over bookshelves or showcases." },
+            { id: 14, name: "Defrost Cold Food Vault 🧊", pts: 35, label: "Tech Support", desc: "Clean and manage internal racks inside the refrigerator." },
+            { id: 15, name: "Lock Perimeter Gate Valves 🔑", pts: 10, label: "Security", desc: "Secure all compound locks and main gates at night." },
+            { id: 16, name: "Align Entryway Footwear 👟", pts: 15, label: "Logistics", desc: "Arrange boots and shoes neatly onto external racks." },
+            { id: 17, name: "Feed Base Animal Companion 🐾", pts: 25, label: "Stamina", desc: "Serve meals and fresh liquids to household pets." },
+            { id: 18, name: "Assist Cooking Main Fuel 🍳", pts: 50, label: "External Ops", desc: "Help chopped vegetables or stir main lunch/dinner pots." },
+            { id: 19, name: "Clean Air Exhaust Systems 💨", pts: 30, label: "Maintenance", desc: "Wipe down ceiling fan blades or ventilation filter meshes." },
+            { id: 20, name: "Shred Accumulating Junk Data 📰", pts: 15, label: "Sanitation", desc: "Throw away old unneeded newspapers and paper flyers." },
+            { id: 21, name: "Wash Base Mobility Cruiser 🚲", pts: 40, label: "Logistics", desc: "Clean up dirt layers on bikes, scooters, or cars." },
+            { id: 22, name: "Restock Outpost Sanitizer Kits 🧼", pts: 15, label: "Sanitation", desc: "Refill washroom soaps or liquid sanitizer containers." },
+            { id: 23, name: "Audit First-Aid Recovery Packs 💊", pts: 30, label: "Security", desc: "Arrange medical toolboxes and check medicine expiry data." },
+            { id: 24, name: "Fluff Planning Lounge Cushions 🛋️", pts: 25, label: "Routine", desc: "Clean and dust sofa structures inside the central hall." },
+            { id: 25, name: "Sweep Terrace Security Deck 🧹", pts: 55, type: "External Ops", desc: "Clear out leaves and dry dust from the top open roof deck." }
+        ];
+
+        // Bootstrapping Loop Lifecycle Trigger
+        window.addEventListener('DOMContentLoaded', () => {
+            buildMissionsGrid();
+            compileLeaderboard();
+        });
+
+        // Custom Sound Signal Driver
+        function executeAudioFeedback(variant) {
+            try {
+                const node = variant === 'level' ? document.getElementById('sfxLevel') : document.getElementById('sfxClick');
+                node.currentTime = 0;
+                node.volume = 0.3;
+                node.play();
+            } catch(e) {}
+        }
+
+        // Action Core 0: Secure Profile Setup Engine
+        function registerAgentAccount(e) {
+            e.preventDefault();
+            executeAudioFeedback('level');
+
+            // Extraction values mapped securely
+            agentState.name = document.getElementById('regName').value.trim();
+            agentState.age = document.getElementById('regAge').value;
+            agentState.classGroup = document.getElementById('regClass').value.trim();
+            agentState.points = 0;
+            // Target rule: 5th rank is designated as Beginner with dynamic user name
+            agentState.rank = "5th Rank: Beginner 🛡️ (Belegiam Tier)";
+
+            // Update DOM Fields immediately
+            document.getElementById('dashboardName').innerText = agentState.name.toUpperCase();
+            document.getElementById('dashboardMeta').innerText = `CLASS // ${agentState.classGroup} • AGE // ${agentState.age}`;
+            
+            // Generate neutral robot avatar layout mapped directly to handle name string
+            document.getElementById('dashboardAvatar').src = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${agentState.name}`;
+
+            // Reveal Core App Shell components smoothly
+            document.getElementById('appHeader').classList.remove('invisible');
+            document.getElementById('appHeader').classList.add('animate__fadeInDown');
+            document.getElementById('appMainWorkspace').classList.remove('invisible');
+            document.getElementById('appMainWorkspace').classList.add('animate__fadeIn');
+            document.getElementById('appBottomNav').classList.remove('invisible');
+            document.getElementById('appBottomNav').classList.add('animate__fadeInUp');
+
+            // Slide out and destroy the register cover overlay screen layout completely
+            const regScreen = document.getElementById('registerScreen');
+            regScreen.classList.add('animate__animated', 'animate__fadeOutDown');
+            regScreen.addEventListener('animationend', () => regScreen.remove());
+
+            syncGlobalUIState();
+        }
+
+        // Action Core 1: SPA Bottom Router Engine
+        function switchPage(targetPageName) {
+            executeAudioFeedback('click');
+
+            // Hide page anchors
+            document.getElementById('page-rank').classList.add('hidden');
+            document.getElementById('page-tasks').classList.add('hidden');
+            document.getElementById('page-leaderboard').classList.add('hidden');
+
+            // Reveal targeted choice layout
+            document.getElementById(`page-${targetPageName}`).classList.remove('hidden');
+
+            // Re-render styles dynamically on bottom navigation icons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach((btn, index) => {
+                const btnText = btn.querySelector('span').innerText.toLowerCase();
+                if(btnText.includes(targetPageName === 'rank' ? 'rank' : targetPageName === 'tasks' ? 'grind' : 'leaderboard')) {
+                    btn.className = "nav-btn flex flex-col items-center space-y-1 text-pink-500 font-bold transition-all transform scale-105 cursor-pointer";
+                } else {
+                    btn.className = "nav-btn flex flex-col items-center space-y-1 text-gray-500 hover:text-gray-200 transition-all cursor-pointer";
+                }
+            });
+
+            if(targetPageName === 'leaderboard') compileLeaderboard();
+        }
+
+        // Action Core 2: Assemble Dom Mission Grid For Chores
+        function buildMissionsGrid() {
+            const container = document.getElementById('tasksGridContainer');
+            container.innerHTML = choreMissions.map(m => `
+                <div class="glass-card p-4 rounded-2xl flex justify-between items-center gap-3 border-l-2 border-purple-500/30">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] font-mono tracking-widest font-bold px-1.5 py-0.5 rounded bg-purple-950/60 text-purple-400 border border-purple-500/10 uppercase">${m.label}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white tech-font mt-1 tracking-wide">${m.name}</h3>
+                        <p class="text-[11px] text-gray-400 mt-0.5 font-medium leading-tight">${m.desc}</p>
+                    </div>
+                    <button onclick="processGrindScoreReward(${m.pts})" class="px-4 py-2.5 bg-purple-950/50 hover:bg-gradient-to-r hover:from-pink-600 hover:to-purple-600 border border-purple-500/20 hover:border-transparent text-pink-400 hover:text-white font-mono text-xs font-bold uppercase rounded-xl transition-all duration-300 shadow-md transform active:scale-95 cursor-pointer">
+                        +${m.pts}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Action Core 3: Mathematical Point-To-Rank Upgrade Processor
+        function processGrindScoreReward(earnedAmount) {
+            executeAudioFeedback('click');
+            agentState.points += earnedAmount;
+            
+            let pts = agentState.points;
+            let barCap = 150;
+            let currentComputedRank = "5th Rank: Beginner 🛡️ (Belegiam Tier)";
+
+            // Logical Threshold Matrix Scaling (Rules Mapping)
+            if (pts >= 200) {
+                currentComputedRank = "Rank 0: KITUSISUNI 💀 (GOD TIER)";
+                barCap = 200;
+            } else if (pts >= 150) {
+                currentComputedRank = "1st Rank achieved 🤯 (MASTER)";
+                barCap = 200;
+            } else if (pts >= 100) {
+                currentComputedRank = "2nd Rank: Honey Chu tier 👑";
+            } else if (pts >= 60) {
+                currentComputedRank = "3rd Rank: Shorya tier 🔥";
+            } else if (pts >= 30) {
+                currentComputedRank = "4th Rank: Ayush tier ⚡";
+            }
+
+            // Fire Level-Up Modal Interrupt if Rank Boundary Changes
+            if (currentComputedRank !== agentState.rank) {
+                executeAudioFeedback('level');
+                document.getElementById('modalMessage').innerHTML = `Congratulations Agent! You scaled to <b class="text-yellow-400 font-mono text-base">${pts} POINTS</b>.<br>Your clearance tier has been upgraded to:<br><span class="text-xl font-black text-pink-500 cyber-font block mt-3 tracking-widest neon-text">${currentComputedRank}</span>`;
+                document.getElementById('levelModal').classList.remove('hidden');
+            }
+
+            agentState.rank = currentComputedRank;
+            syncGlobalUIState();
+        }
+
+        // Action Core 4: Interface Rendering Engine Sync
+        function syncGlobalUIState() {
+            let pts = agentState.points;
+            let boundaryValue = pts >= 150 ? 200 : 150;
+            let widthPercent = Math.min((pts / boundaryValue) * 100, 100);
+
+            // Set text counters
+            document.getElementById('headerLivePoints').innerText = `${pts.toString().padStart(3, '0')} PTS`;
+            document.getElementById('dashPoints').innerText = pts.toString().padStart(3, '0');
+            document.getElementById('dashboardRankDisplay').innerText = agentState.rank;
+            document.getElementById('progressBarLabel').innerText = `${pts} / ${boundaryValue} TOTAL POINTS`;
+            document.getElementById('dashboardProgressBar').style.width = `${widthPercent}%`;
+
+            // Adjust predictive next targets text markers
+            if(pts >= 200) {
+                document.getElementById('nextRankTarget').innerText = "MAX Level Breakthrough Achieved 💀";
+            } else if (pts >= 150) {
+                document.getElementById('nextRankTarget').innerText = "Rank 0 [KITUSISUNI] Horizon (200 PTS)";
+            } else {
+                document.getElementById('nextRankTarget').innerText = "1st Rank Master Target (150 PTS)";
+            }
+        }
+
+        // Action Core 5: Sort and Render Leaderboard Table List Matrix
+        function compileLeaderboard() {
+            const container = document.getElementById('leaderboardDynamicContainer');
+            let sortedList = [...topServerLegends];
+
+            // If profile initialized, safely splice user statistics into rankings view grid
+            if(agentState.name) {
+                sortedList.push({
+                    rankStr: "YOU",
+                    name: `${agentState.name} (Active Operative Profile)`,
+                    points: agentState.points,
+                    emoji: "🎯",
+                    isUser: true
+                });
+            }
+
+            // Sort list strictly descending based on integers points value metric
+            sortedList.sort((i, j) => j.points - i.points);
+
+            container.innerHTML = sortedList.map((player, index) => {
+                const rankDisplayBadge = player.isUser ? `<span class="bg-pink-600 font-mono font-bold text-[9px] px-2 py-0.5 rounded text-white tracking-normal animate-pulse">YOU</span>` : `<span class="font-mono text-sm">${index + 1}</span>`;
+                const dynamicRowHighlight = player.isUser ? 'bg-pink-500/10 border-y border-pink-500/20 font-bold' : '';
+
+                return `
+                    <div class="grid grid-cols-12 p-3.5 items-center transition-all ${dynamicRowHighlight} hover:bg-white/5">
+                        <div class="col-span-2 text-center font-bold tracking-wide ${index === 0 && !player.isUser ? 'text-yellow-400 font-black' : 'text-gray-400'}">
+                            ${rankDisplayBadge}
+                        </div>
+                        <div class="col-span-7 px-2 flex items-center space-x-2.5">
+                            <span class="text-xl inline-block drop-shadow-md">${player.emoji}</span>
+                            <span class="${player.isUser ? 'text-pink-400 font-extrabold' : 'text-gray-100'} text-sm font-medium tracking-wide tech-font">${player.name}</span>
+                        </div>
+                        <div class="col-span-3 text-right pr-4 font-mono font-black tracking-widest text-lg ${player.isUser ? 'text-pink-400' : 'text-yellow-400'}">
+                            ${player.points}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function closeModal() {
+            document.getElementById('levelModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
